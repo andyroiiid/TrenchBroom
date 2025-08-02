@@ -200,6 +200,7 @@ public:
   bool saveDocument();
   bool saveDocumentAs();
   void revertDocument();
+  bool exportDocumentAsJson();
   bool exportDocumentAsObj();
   bool exportDocumentAsMap();
   bool exportDocument(const io::ExportOptions& options);

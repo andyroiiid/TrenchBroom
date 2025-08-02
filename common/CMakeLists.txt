@@ -45,6 +45,7 @@ set(COMMON_SOURCE
         ${COMMON_SOURCE_DIR}/io/ImageLoader.cpp
         ${COMMON_SOURCE_DIR}/io/ImageLoaderImpl.cpp
         ${COMMON_SOURCE_DIR}/io/ImageSpriteLoader.cpp
+        ${COMMON_SOURCE_DIR}/io/JsonSerializer.cpp
         ${COMMON_SOURCE_DIR}/io/LegacyModelDefinitionParser.cpp
         ${COMMON_SOURCE_DIR}/io/LoadEntityModel.cpp
         ${COMMON_SOURCE_DIR}/io/LoadMaterialCollections.cpp
@@ -536,6 +537,7 @@ set(COMMON_HEADER
         ${COMMON_SOURCE_DIR}/io/ImageLoader.h
         ${COMMON_SOURCE_DIR}/io/ImageLoaderImpl.h
         ${COMMON_SOURCE_DIR}/io/ImageSpriteLoader.h
+        ${COMMON_SOURCE_DIR}/io/JsonSerializer.h
         ${COMMON_SOURCE_DIR}/io/LegacyModelDefinitionParser.h
         ${COMMON_SOURCE_DIR}/io/LoadEntityModel.h
         ${COMMON_SOURCE_DIR}/io/LoadMaterialCollections.h

@@ -93,6 +93,7 @@
 #include "ui/ViewUtils.h"
 
 #include "kdl/overload.h"
+#include "kdl/path_utils.h"
 #include "kdl/range_to_vector.h"
 #include "kdl/string_format.h"
 #include "kdl/string_utils.h"
@@ -1007,6 +1008,21 @@ void MapFrame::revertDocument()
       | kdl::transform_error(
         [&](auto e) { m_document->error() << "Failed to rever document: " << e.msg; });
   }
+}
+
+bool MapFrame::exportDocumentAsJson()
+{
+  const auto path = kdl::path_replace_extension(m_document->path(), ".json");
+
+  const QString newFileName = QFileDialog::getSaveFileName(
+    this, tr("Export JSON file"), io::pathAsQString(path), "JSON files (*.json)");
+  if (newFileName.isEmpty())
+  {
+    return false;
+  }
+
+  const auto options = io::JsonExportOptions{io::pathFromQString(newFileName)};
+  return exportDocument(options);
 }
 
 bool MapFrame::exportDocumentAsObj()

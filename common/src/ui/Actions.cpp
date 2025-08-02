@@ -1061,6 +1061,14 @@ void ActionManager::createFileMenu()
 
   auto& exportMenu = fileMenu.addMenu("Export");
   exportMenu.addItem(addAction(Action{
+    std::filesystem::path{"Menu/File/Export/JSON..."},
+    QObject::tr("JSON..."),
+    ActionContext::Any,
+    QKeySequence{},
+    [](auto& context) { context.frame()->exportDocumentAsJson(); },
+    [](const auto& context) { return context.hasDocument(); },
+  }));
+  exportMenu.addItem(addAction(Action{
     "Menu/File/Export/Wavefront OBJ...",
     QObject::tr("Wavefront OBJ..."),
     ActionContext::Any,

@@ -27,6 +27,7 @@
 #include "io/DiskIO.h"
 #include "io/ExportOptions.h"
 #include "io/GameConfigParser.h"
+#include "io/JsonSerializer.h"
 #include "io/LoadMaterialCollections.h"
 #include "io/MapHeader.h"
 #include "io/NodeReader.h"
@@ -763,6 +764,15 @@ Result<void> MapDocument::exportDocumentAs(const io::ExportOptions& options)
 {
   return std::visit(
     kdl::overload(
+      [&](const io::JsonExportOptions& jsonOptions) {
+        return io::Disk::withOutputStream(jsonOptions.exportPath, [&](auto& stream) {
+          auto writer = io::NodeWriter{
+            *m_world,
+            std::make_unique<io::JsonSerializer>(stream)};
+          writer.setExporting(true);
+          writer.writeMap(m_taskManager);
+        });
+      },
       [&](const io::ObjExportOptions& objOptions) {
         return io::Disk::withOutputStream(objOptions.exportPath, [&](auto& objStream) {
           const auto mtlPath = kdl::path_replace_extension(objOptions.exportPath, ".mtl");

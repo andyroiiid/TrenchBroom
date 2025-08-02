@@ -51,7 +51,14 @@ struct ObjExportOptions
   kdl_reflect_decl(ObjExportOptions, exportPath, mtlPathMode);
 };
 
-using ExportOptions = std::variant<MapExportOptions, ObjExportOptions>;
+struct JsonExportOptions
+{
+  std::filesystem::path exportPath;
+
+  kdl_reflect_decl(JsonExportOptions, exportPath);
+};
+
+using ExportOptions = std::variant<MapExportOptions, ObjExportOptions, JsonExportOptions>;
 
 std::ostream& operator<<(std::ostream& lhs, const ExportOptions& rhs);
 
